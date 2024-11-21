@@ -1,0 +1,27 @@
+{
+    "name": "workdo/mailchimp",
+    "description": "Description for mailchimp package",
+    "type": "library", 
+    "license": "MIT",
+    "require": {
+        "mailchimp/marketing": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Workdo\\Mailchimp\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\Mailchimp\\Providers\\MailchimpServiceProvider"
+            ]
+        }
+    }
+}

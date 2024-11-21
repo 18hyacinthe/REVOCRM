@@ -1,0 +1,28 @@
+{
+    "name": "workdo/cinet-pay",
+    "description": "Description for cinet-pay package",
+    "type": "library",
+    "license": "MIT",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Workdo\\CinetPay\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\CinetPay\\Providers\\CinetPayServiceProvider",
+                "Workdo\\CinetPay\\Providers\\ViewComposer",
+                "Workdo\\CinetPay\\Providers\\InvoicePayment",
+                "Workdo\\CinetPay\\Providers\\RetainerPayment"
+            ]
+        }
+    }
+}

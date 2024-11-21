@@ -1,0 +1,25 @@
+{
+    "name": "workdo/cmms",
+    "description": "Description for cmms package",
+    "type": "library",
+    "license": "MIT",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Workdo\\CMMS\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\CMMS\\Providers\\CMMSServiceProvider"
+            ]
+        }
+    }
+}

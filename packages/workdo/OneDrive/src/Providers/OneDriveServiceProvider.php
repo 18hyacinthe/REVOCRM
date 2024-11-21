@@ -1,0 +1,48 @@
+<?php
+
+namespace Workdo\OneDrive\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Workdo\OneDrive\Providers\EventServiceProvider;
+use Workdo\OneDrive\Providers\RouteServiceProvider;
+use Workdo\OneDrive\Providers\AddHookServiceProvider;
+
+class OneDriveServiceProvider extends ServiceProvider
+{
+
+    protected $moduleName = 'OneDrive';
+    protected $moduleNameLower = 'onedrive';
+
+    public function register()
+    {
+        $this->app->register(RouteServiceProvider::class);
+        $this->app->register(EventServiceProvider::class);
+        $this->app->register(AddHookServiceProvider::class);
+    }
+
+    public function boot()
+    {
+        $this->loadRoutesFrom(__DIR__ . '/../Routes/web.php');
+        $this->loadViewsFrom(__DIR__ . '/../Resources/views', 'one-drive');
+        $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
+        $this->registerTranslations();
+    }
+
+    /**
+     * Register translations.
+     *
+     * @return void
+     */
+    public function registerTranslations()
+    {
+        $langPath = resource_path('lang/modules/' . $this->moduleNameLower);
+
+        if (is_dir($langPath)) {
+            $this->loadTranslationsFrom($langPath, $this->moduleNameLower);
+            $this->loadJsonTranslationsFrom($langPath);
+        } else {
+            $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', $this->moduleNameLower);
+            $this->loadJsonTranslationsFrom(__DIR__.'/../Resources/lang');
+        }
+    }
+}

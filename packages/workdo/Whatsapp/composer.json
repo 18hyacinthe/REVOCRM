@@ -1,0 +1,27 @@
+{
+    "name": "workdo/whatsapp",
+    "description": "Description for whatsapp package",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "twilio/sdk": "^7.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "Workdo\\Whatsapp\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\Whatsapp\\Providers\\WhatsappServiceProvider"
+            ]
+        }
+    }
+}

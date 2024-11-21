@@ -1,0 +1,27 @@
+{
+    "name": "workdo/twilio",
+    "description": "Description for twilio package",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "twilio/sdk": "^7.16"
+    },
+    "autoload": {
+        "psr-4": {
+            "Workdo\\Twilio\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\Twilio\\Providers\\TwilioServiceProvider"
+            ]
+        }
+    }
+}

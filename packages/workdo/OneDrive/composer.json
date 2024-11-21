@@ -1,0 +1,25 @@
+{
+    "name": "workdo/one-drive",
+    "description": "Description for one-drive package",
+    "type": "library",
+    "license": "MIT",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Workdo\\OneDrive\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\OneDrive\\Providers\\OneDriveServiceProvider"
+            ]
+        }
+    }
+}

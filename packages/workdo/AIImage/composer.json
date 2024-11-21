@@ -1,0 +1,27 @@
+{
+    "name": "workdo/aiimage",
+    "description": "Description for aiimage package",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "orhanerday/open-ai": "4.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Workdo\\AIImage\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\AIImage\\Providers\\AIImageServiceProvider"
+            ]
+        }
+    }
+}

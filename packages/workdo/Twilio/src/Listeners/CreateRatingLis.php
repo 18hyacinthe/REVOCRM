@@ -1,0 +1,52 @@
+<?php
+
+namespace Workdo\Twilio\Listeners;
+
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Workdo\Twilio\Entities\SendMsg;
+use Workdo\Feedback\Events\CreateRating;
+use Workdo\Feedback\Entities\TemplateModule;
+use App\Models\User;
+
+class CreateRatingLis
+{
+    /**
+     * Create the event listener.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Handle the event.
+     *
+     * @param  object  $event
+     * @return void
+     */
+    public function handle(CreateRating $event)
+    {
+        $rating = $event->rating;
+        $module = TemplateModule::find($rating->module_id);
+
+        $user = (json_decode($rating->content));
+        $authUser = User::find($rating->created_by);
+
+        if (module_is_active('Twilio') && company_setting('twilio_notification_is', $rating->created_by , $rating->workspace)=='on'  && !empty(company_setting('Twilio New Feedback Rating' , $rating->created_by , $rating->workspace)) && company_setting('Twilio New Feedback Rating', $rating->created_by , $rating->workspace)  == true) {
+
+            if(!empty($module) && !empty($user) && !empty($authUser->mobile_no))
+            {
+                $uArr = [
+                    'module_name' => $module->submodule,
+                    'user_name' => $user->name
+                ];
+                SendMsg::SendMsgs($authUser->mobile_no , $uArr , 'New Feedback Rating' , $rating->created_by , $rating->workspace);
+            }
+
+
+        }
+    }
+}

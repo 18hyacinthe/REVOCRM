@@ -1,0 +1,40 @@
+<?php
+
+namespace Workdo\Whatsapp\Listeners;
+
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Workdo\Recruitment\Events\ConvertToEmployee;
+use Workdo\Whatsapp\Entities\SendMsg;
+
+class ConvertToEmployeeLis
+{
+    /**
+     * Create the event listener.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Handle the event.
+     *
+     * @param  object  $event
+     * @return void
+     */
+    public function handle(ConvertToEmployee $event)
+    {
+        if(module_is_active('Whatsapp') && company_setting('whatsapp_notification_is')=='on'
+        && !empty(company_setting('Convert To Employee')) && company_setting('Convert To Employee')  == true)
+        {
+            $request = $event->request;
+            if(!empty($request['phone'])){
+                $uArr = [];
+                SendMsg::SendMsgs($request['phone'], $uArr , 'Convert to Employee');
+            }
+        }
+    }
+}

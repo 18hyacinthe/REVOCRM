@@ -1,0 +1,36 @@
+{
+    "name": "workdo/google-captcha",
+    "description": "Description for google-captcha package",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "anhskohbo/no-captcha": "^3.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Workdo\\GoogleCaptcha\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\GoogleCaptcha\\Providers\\GoogleCaptchaServiceProvider",
+                "Workdo\\GoogleCaptcha\\Providers\\ViewComposer"
+            ]
+        }
+    },
+    "scripts": {
+        "post-update-cmd": [
+            "@php artisan vendor:publish --provider=\"Workdo\\GoogleCaptcha\\Providers\\GoogleCaptchaServiceProvider\" --tag=config --force"
+        ],
+        "post-install-cmd": [
+            "@php artisan vendor:publish --provider=\"Workdo\\GoogleCaptcha\\Providers\\GoogleCaptchaServiceProvider\" --tag=config --force"
+        ]
+    }
+}

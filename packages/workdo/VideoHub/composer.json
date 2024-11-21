@@ -1,0 +1,26 @@
+{
+    "name": "workdo/video-hub",
+    "description": "Description for video-hub package",
+    "type": "library",
+    "license": "MIT",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Workdo\\VideoHub\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "WorkDo",
+            "email": "support@workdo.io"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Workdo\\VideoHub\\Providers\\VideoHubServiceProvider",
+                "Workdo\\VideoHub\\Providers\\AddHookServiceProvider"
+            ]
+        }
+    }
+}
