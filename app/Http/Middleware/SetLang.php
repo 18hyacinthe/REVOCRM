@@ -18,7 +18,7 @@ class SetLang
     {
         if(file_exists(storage_path() . "/installed"))
         {
-            \App::setLocale(getActiveLanguage());
+            \App::setLocale($this->getActiveLanguage());
         }
 
         // $input = $request->all();
@@ -41,5 +41,11 @@ class SetLang
         $request->merge($input);
 
         return $next($request);
+    }
+
+    private function getActiveLanguage()
+    {
+        // Your logic to get the active language
+        return 'en'; // Example return value
     }
 }
