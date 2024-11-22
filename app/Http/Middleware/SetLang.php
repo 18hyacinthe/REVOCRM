@@ -5,7 +5,6 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use function App\Helper\getActiveLanguage;
 
 class SetLang
 {
@@ -18,7 +17,7 @@ class SetLang
     {
         if(file_exists(storage_path() . "/installed"))
         {
-            \App::setLocale($this->getActiveLanguage());
+            \App::setLocale(getActiveLanguage());
         }
 
         // $input = $request->all();
@@ -41,11 +40,5 @@ class SetLang
         $request->merge($input);
 
         return $next($request);
-    }
-
-    private function getActiveLanguage()
-    {
-        // Your logic to get the active language
-        return 'en'; // Example return value
     }
 }
