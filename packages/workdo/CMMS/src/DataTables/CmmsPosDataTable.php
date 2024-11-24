@@ -81,7 +81,7 @@ class CmmsPosDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('cmms-pos-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

@@ -107,7 +107,7 @@ class AppointmentCallbackDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('appointment-callback-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

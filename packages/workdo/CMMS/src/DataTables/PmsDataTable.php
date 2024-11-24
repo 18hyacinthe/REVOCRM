@@ -63,7 +63,7 @@ class PmsDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('pms-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

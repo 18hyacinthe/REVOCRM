@@ -76,7 +76,7 @@ class ProgramDatatable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('sales_agents_programs-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

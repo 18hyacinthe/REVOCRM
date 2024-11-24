@@ -107,7 +107,7 @@ class DocumentsDatatable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('document-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(1)
             ->language([
                 "paginate" => [

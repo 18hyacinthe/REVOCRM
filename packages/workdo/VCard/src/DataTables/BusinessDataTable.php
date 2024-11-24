@@ -94,7 +94,7 @@ class BusinessDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('businesses-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

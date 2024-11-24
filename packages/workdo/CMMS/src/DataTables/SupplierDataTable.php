@@ -74,7 +74,7 @@ class SupplierDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('supplier-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

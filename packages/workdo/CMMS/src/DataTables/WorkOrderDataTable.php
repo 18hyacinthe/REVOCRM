@@ -75,7 +75,7 @@ class WorkOrderDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('work-orders-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

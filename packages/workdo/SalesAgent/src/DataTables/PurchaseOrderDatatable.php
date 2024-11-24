@@ -133,7 +133,7 @@ class PurchaseOrderDatatable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('sales_agent_purchases-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

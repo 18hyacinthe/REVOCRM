@@ -85,7 +85,7 @@ class TimeTrackerDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('time-tracker-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [

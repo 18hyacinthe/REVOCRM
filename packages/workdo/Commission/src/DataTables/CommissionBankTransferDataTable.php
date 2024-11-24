@@ -104,7 +104,7 @@ class CommissionBankTransferDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('bank-transfer-table')
             ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [
