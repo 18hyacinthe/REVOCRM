@@ -69,7 +69,7 @@ class CustomDomainRequestDataTable extends DataTable
                     ->setTableId('customdomainrequest-table')
                     ->columns($this->getColumns())
                     ->columns($this->getColumns())
-            ->minifiedAjax()
+            // ->minifiedAjax()
             ->orderBy(0)
             ->language([
                 "paginate" => [
