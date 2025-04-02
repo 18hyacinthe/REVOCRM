@@ -60,7 +60,7 @@
                             </div>
                         @endif
                     </div>
-                    {{-- @stack('recaptcha_field') --}}
+                    @stack('recaptcha_field')
 
                     <div class="d-grid">
                         <button type="submit" class="btn btn-primary btn-block mt-2 login_button"

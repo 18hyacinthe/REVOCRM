@@ -57,21 +57,21 @@ class AuthenticatedSessionController extends Controller
     {
         $validation = [];
         $redirect = false;
-        // if (module_is_active('GoogleCaptcha') && admin_setting('google_recaptcha_is_on') == 'on') {
-        //     if (admin_setting('google_recaptcha_version') == 'v2-checkbox') {
-        //         $request->validate([
-        //             'g-recaptcha-response' => 'required|captcha',
-        //         ]);
-        //     } else {
+        if (module_is_active('GoogleCaptcha') && admin_setting('google_recaptcha_is_on') == 'on') {
+            if (admin_setting('google_recaptcha_version') == 'v2-checkbox') {
+                $request->validate([
+                    'g-recaptcha-response' => 'required|captcha',
+                ]);
+            } else {
 
-        //         $result = event(new VerifyReCaptchaToken($request));
-        //         if (!isset($result[0]['status']) || $result[0]['status'] != true) {
-        //             $key = 'g-recaptcha-response';
-        //             $request->merge([$key => null]); // Set the key to null
-        //             $validation['g-recaptcha-response'] = 'required';
-        //         }
-        //     }
-        // }
+                $result = event(new VerifyReCaptchaToken($request));
+                if (!isset($result[0]['status']) || $result[0]['status'] != true) {
+                    $key = 'g-recaptcha-response';
+                    $request->merge([$key => null]); // Set the key to null
+                    $validation['g-recaptcha-response'] = 'required';
+                }
+            }
+        }
         // $this->validate($request, $validation);
 
         $request->authenticate();
